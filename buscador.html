@@ -356,6 +356,7 @@
                 // Reset content on page show
                 window.addEventListener('pageshow', function (event) {
                     document.getElementById('busqueda_rapida').value = '';
+                    document.getElementById('loader-overlay').style.display = 'none';
                 });
 
                 const textarea = document.getElementById('busqueda_rapida');
