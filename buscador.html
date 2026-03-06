@@ -295,6 +295,35 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* Tutorial Popups */
+        .tutorial-popup {
+            position: absolute;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .tutorial-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: #2c3e50 transparent transparent transparent;
+        }
     </style>
 </head>
 
@@ -424,6 +453,59 @@
                         // Append query as parameter
                         window.location.href = url + '?q=' + encodeURIComponent(input_field.value);
                     }, 1500);
+                }
+
+                // Tutorial Logic for buscador.html
+                document.addEventListener('DOMContentLoaded', () => {
+                    if (sessionStorage.getItem('tutorialActive') === 'true') {
+                        // Mark as finished so index.html knows to clear it
+                        sessionStorage.setItem('tutorialFinished', 'true');
+
+                        setTimeout(() => {
+                            const textArea = document.getElementById('busqueda_rapida');
+                            const popup = createPopup("Las preguntas estan fijas selecciona una de la lista y luego hay que apretar el boton buscar. Las respuestas se obtuvieron con IA pero son de ejemplo y puede estar incompletas.");
+
+                            // Position popup above textarea
+                            positionPopup(popup, textArea);
+                            document.body.appendChild(popup);
+
+                            // Fade in
+                            setTimeout(() => { popup.style.opacity = '1'; }, 100);
+
+                            // Wait 5 seconds, then go back to index
+                            setTimeout(() => {
+                                popup.style.opacity = '0';
+                                setTimeout(() => {
+                                    window.location.href = 'index.html';
+                                }, 300);
+                            }, 5000);
+
+                        }, 500); // slight delay after page load
+                    }
+                });
+
+                function createPopup(text) {
+                    const div = document.createElement('div');
+                    div.className = 'tutorial-popup';
+                    div.textContent = text;
+                    return div;
+                }
+
+                function positionPopup(popup, targetElement) {
+                    const targetRect = targetElement.getBoundingClientRect();
+
+                    popup.style.visibility = 'hidden';
+                    document.body.appendChild(popup);
+                    const popupHeight = popup.offsetHeight;
+                    const popupWidth = popup.offsetWidth;
+                    document.body.removeChild(popup);
+                    popup.style.visibility = 'visible';
+
+                    const top = targetRect.top + window.scrollY - popupHeight - 15;
+                    const left = targetRect.left + window.scrollX + (targetRect.width / 2) - (popupWidth / 2);
+
+                    popup.style.top = `${top}px`;
+                    popup.style.left = `${left}px`;
                 }
             </script>
         </div>

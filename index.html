@@ -180,6 +180,54 @@
         .floating-icons button:last-child {
             border-bottom: none;
         }
+
+        /* Tutorial Button and Popups */
+        .btn-tutorial {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+        }
+
+        .btn-tutorial:hover {
+            background-color: #e67e22;
+        }
+
+        .tutorial-popup {
+            position: absolute;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            max-width: 250px;
+            text-align: center;
+        }
+
+        .tutorial-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: #2c3e50 transparent transparent transparent;
+        }
     </style>
 </head>
 
@@ -202,21 +250,24 @@
         </ul>
     </nav>
 
-    <main>
-        <div class="portal-card">
+    <main style="position: relative;">
+        <div style="width: 100%; text-align: center;">
+            <button id="btn-start-tutorial" class="btn-tutorial">ACTIVAR EXPLICACIÓN</button>
+        </div>
+        <div class="portal-card" id="card-actual">
             <div>
                 <h2>BÚSQUEDA NORMATIVA</h2>
                 <p>Buscar normas utilizando criterios por campos exactos</p>
             </div>
-            <a href="inicio.html" class="btn-portal">INGRESAR</a>
+            <a href="inicio.html" class="btn-portal" id="btn-ingresar-actual">INGRESAR</a>
         </div>
 
-        <div class="portal-card">
+        <div class="portal-card" id="card-conceptual">
             <div>
                 <h2>CONSULTA DIGESTO INTELIGENTE</h2>
                 <p>Realizar preguntas sobre normativa de forma conversacional</p>
             </div>
-            <a href="buscador.html" class="btn-portal">CONSULTAR</a>
+            <a href="buscador.html" class="btn-portal" id="btn-consultar-conceptual">CONSULTAR</a>
         </div>
     </main>
 
@@ -233,6 +284,81 @@
         <button title="Usuarios">👥</button>
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure tutorial is off when coming back
+            if (sessionStorage.getItem('tutorialFinished') === 'true') {
+                sessionStorage.removeItem('tutorialActive');
+                sessionStorage.removeItem('tutorialFinished');
+            }
+
+            const btnStart = document.getElementById('btn-start-tutorial');
+
+            btnStart.addEventListener('click', () => {
+                sessionStorage.setItem('tutorialActive', 'true');
+                startTutorial();
+            });
+
+            function startTutorial() {
+                // Disable button during tutorial
+                btnStart.disabled = true;
+
+                // Element 1: Ingresar
+                const btnIngresar = document.getElementById('btn-ingresar-actual');
+                const popup1 = createPopup("Ingresa a la version actual de Digesto.");
+                positionPopup(popup1, btnIngresar);
+                document.body.appendChild(popup1);
+
+                // Fade in
+                setTimeout(() => { popup1.style.opacity = '1'; }, 100);
+
+                // Wait 2 seconds, then next step
+                setTimeout(() => {
+                    popup1.style.opacity = '0';
+                    setTimeout(() => { popup1.remove(); }, 300);
+
+                    // Element 2: Consultar
+                    const btnConsultar = document.getElementById('btn-consultar-conceptual');
+                    const popup2 = createPopup("Ingresa a la version conceptual de Digesto Inteligente");
+                    positionPopup(popup2, btnConsultar);
+                    document.body.appendChild(popup2);
+
+                    setTimeout(() => { popup2.style.opacity = '1'; }, 100);
+
+                    // Wait 2 seconds, then navigate
+                    setTimeout(() => {
+                        window.location.href = 'buscador.html';
+                    }, 2000);
+
+                }, 2500); // 2.5s to account for fade transitions
+            }
+
+            function createPopup(text) {
+                const div = document.createElement('div');
+                div.className = 'tutorial-popup';
+                div.textContent = text;
+                return div;
+            }
+
+            function positionPopup(popup, targetElement) {
+                const targetRect = targetElement.getBoundingClientRect();
+
+                // Append temporarily to get height
+                popup.style.visibility = 'hidden';
+                document.body.appendChild(popup);
+                const popupHeight = popup.offsetHeight;
+                const popupWidth = popup.offsetWidth;
+                document.body.removeChild(popup);
+                popup.style.visibility = 'visible';
+
+                const top = targetRect.top + window.scrollY - popupHeight - 15;
+                const left = targetRect.left + window.scrollX + (targetRect.width / 2) - (popupWidth / 2);
+
+                popup.style.top = `${top}px`;
+                popup.style.left = `${left}px`;
+            }
+        });
+    </script>
 </body>
 
 </html>
