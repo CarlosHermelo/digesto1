@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digesto Normativo - PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Nav Bar */
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-container h2 {
+            color: #004d80;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .date-range-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .date-range-group .form-group {
+            flex: 1;
+        }
+
+        label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 13px;
+            width: 100%;
+            color: #333;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5.3-1.9-9.6-5.4-12.9z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #004d80;
+        }
+
+        /* Button */
+        .btn-search {
+            background-color: #0a1b38;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 200px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin: 0 auto;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .btn-search:hover {
+            background-color: #002b5e;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid #dcdcdc;
+            padding: 15px 25px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            background-color: white;
+        }
+
+        .disclaimer a {
+            color: #444;
+            text-decoration: none;
+            font-weight: normal;
+        }
+
+        /* Floating icons on right */
+        .floating-icons {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3b4252;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            overflow: hidden;
+        }
+
+        .floating-icons button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #5a647a;
+            font-size: 16px;
+        }
+
+        .floating-icons button:last-child {
+            border-bottom: none;
+        }
+
+        .floating-icons button:hover {
+            background-color: #4c566a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="search-container">
+            <h2>Búsqueda Normativa</h2>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="detalle">Detalle ("Palabra Libre")</label>
+                    <input type="text" id="detalle">
+                </div>
+                <div class="form-group">
+                    <label for="numero">Número</label>
+                    <input type="text" id="numero">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="buscar_por">Buscar Por:</label>
+                    <select id="buscar_por">
+                        <option>Rango de Fechas</option>
+                    </select>
+                </div>
+                <div class="date-range-group">
+                    <div class="form-group">
+                        <label for="desde">Desde</label>
+                        <input type="text" id="desde">
+                    </div>
+                    <div class="form-group">
+                        <label for="hasta">Hasta</label>
+                        <input type="text" id="hasta">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo">
+                        <option>Seleccione...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emisor">Emisor(es):</label>
+                    <select id="emisor">
+                        <option>Seleccione...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-search" onclick="window.location.href='normativa.html'">Buscar</button>
+
+        <div class="disclaimer">
+            Agradecemos la colaboración prestada por las Gerencias y Unidades, al proporcionarnos la información que
+            integra la base Normativa.<br>
+            Comentarios/sugerencias: <a href="mailto:digestonormativo@pami.org.ar">digestonormativo@pami.org.ar</a>
+        </div>
+    </main>
+
+    <div class="floating-icons">
+        <button title="Historial">⏱</button>
+        <button title="Usuarios">👥</button>
+    </div>
+
+</body>
+
+</html>

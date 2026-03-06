@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normativa - PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Same Header as index.html */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Same Nav Bar as index.html */
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content Results Page */
+        main {
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back-link {
+            color: #43648a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .normativa-header-box {
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .normativa-header-box h2 {
+            color: #1c3d6e;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .download-icon {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #1c3d6e;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1c3d6e;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Table Styles */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-table th {
+            background-color: #26a69a;
+            /* Specific teal from image */
+            color: white;
+            text-align: left;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 3px solid #1f8b81;
+        }
+
+        .results-table td {
+            padding: 12px 15px;
+            font-size: 12px;
+            color: #666;
+            border-bottom: 2px solid #ddd;
+            vertical-align: middle;
+            line-height: normal;
+        }
+
+        .results-table td:first-child {
+            color: #888;
+        }
+
+        /* TIPO specific color */
+
+        .resumen-cell {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .resumen-text {
+            flex: 1;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .icon-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding-top: 5px;
+        }
+
+        /* Specific Icon Styles */
+        .icon-pdf {
+            width: 22px;
+            height: 22px;
+            background-color: #8c101c;
+            border-radius: 2px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .icon-pdf::after {
+            content: 'A';
+            font-family: serif;
+            transform: scaleX(1.2);
+        }
+
+        .icon-gray {
+            width: 20px;
+            height: 20px;
+            background-color: #e0e0e0;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+        }
+
+        /* Placeholder for complex icons using shapes */
+        .icon-gears {
+            background-color: #d0d0d0;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            border: 4px double white;
+        }
+
+        .icon-tree {
+            background-color: #d0d0d0;
+            width: 18px;
+            height: 15px;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .icon-eye-container {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+        }
+
+        .icon-eye-inner {
+            width: 14px;
+            height: 14px;
+            background-color: #26a69a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .icon-eye-inner::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background-color: #0b1c3d;
+            border-radius: 50%;
+        }
+
+        /* Floating icons on right */
+        .floating-icons {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3b4252;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            overflow: hidden;
+        }
+
+        .floating-icons button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #5a647a;
+            font-size: 16px;
+        }
+
+        .floating-icons button:last-child {
+            border-bottom: none;
+        }
+
+        .floating-icons button:hover {
+            background-color: #4c566a;
+        }
+
+        /* Top up button on bottom right */
+        .top-up-btn {
+            position: fixed;
+            right: 0;
+            bottom: 40px;
+            background-color: #3b4252;
+            color: white;
+            padding: 10px;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Contenido</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-link">◀ VOLVER</a>
+
+        <div class="normativa-header-box">
+            <h2>NORMATIVA</h2>
+            <div class="download-icon" title="Descargar">↓</div>
+        </div>
+
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th class="col-tipo">TIPO</th>
+                    <th class="col-emisores">EMISORES</th>
+                    <th class="col-nro">Nº</th>
+                    <th class="col-fecha">FECHA</th>
+                    <th class="col-resumen">RESUMEN</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Resolución</td>
+                    <td>Interventor</td>
+                    <td>290</td>
+                    <td>24/09/2003</td>
+                    <td>
+                        <div class="resumen-cell">
+                            <div class="resumen-text">
+                                ASUNTOS JURÍDICOS. PENALIDADES - Sustituye el anexo I de la Resolución 200/02-I el que
+                                queda reemplazado por el anexo que se aprueba en la presente. Aprueba el reglamento
+                                interno para la investigación y penalización de irregularidades e incumplimientos
+                                contractuales de prestadores.
+                            </div>
+                            <div class="icon-actions">
+                                <div class="icon-pdf" title="PDF"></div>
+                                <div class="icon-gray icon-gears" title="Engranajes"></div>
+                                <div class="icon-gray icon-tree" title="Organigrama"></div>
+                                <div class="icon-eye-container" title="Ver">
+                                    <div class="icon-eye-inner"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <div class="floating-icons">
+        <button title="Historial">⏱</button>
+        <button title="Usuarios">👥</button>
+    </div>
+
+    <button class="top-up-btn" title="Ir arriba">↑</button>
+
+    <script>
+        window.addEventListener('load', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            if (query) {
+                const titleElement = document.querySelector('.results-container h2, .search-container h2');
+                if (titleElement) {
+                    titleElement.textContent = query;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

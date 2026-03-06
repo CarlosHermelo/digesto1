@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Digesto Normativo PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Nav Bar */
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content - Portal Cards */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .portal-card {
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            width: 350px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: #004d80;
+        }
+
+        .portal-card h2 {
+            color: #002b5e;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .portal-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn-portal {
+            background-color: #0a1b38;
+            color: white;
+            text-decoration: none;
+            padding: 12px 0;
+            width: 100%;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+
+        .btn-portal:hover {
+            background-color: #004d80;
+        }
+
+        /* Footer / Disclaimer */
+        .footer-container {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .disclaimer {
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid #dcdcdc;
+            padding: 15px 25px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            background-color: white;
+            text-align: center;
+        }
+
+        /* Floating icons on right */
+        .floating-icons {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3b4252;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            overflow: hidden;
+        }
+
+        .floating-icons button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #5a647a;
+            font-size: 16px;
+        }
+
+        .floating-icons button:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="portal-card">
+            <div>
+                <h2>BÚSQUEDA NORMATIVA</h2>
+                <p>Buscar normas utilizando criterios por campos exactos</p>
+            </div>
+            <a href="index.html" class="btn-portal">INGRESAR</a>
+        </div>
+
+        <div class="portal-card">
+            <div>
+                <h2>CONSULTA DIGESTO INTELIGENTE</h2>
+                <p>Realizar preguntas sobre normativa de forma conversacional</p>
+            </div>
+            <a href="buscador.html" class="btn-portal">CONSULTAR</a>
+        </div>
+    </main>
+
+    <div class="footer-container">
+        <div class="disclaimer">
+            Agradecemos la colaboración prestada por las Gerencias y Unidades, al proporcionarnos la información que
+            integra la base Normativa.<br>
+            Comentarios/sugerencias: <a href="mailto:digestonormativo@pami.org.ar">digestonormativo@pami.org.ar</a>
+        </div>
+    </div>
+
+    <div class="floating-icons">
+        <button title="Historial">⏱</button>
+        <button title="Usuarios">👥</button>
+    </div>
+
+</body>
+
+</html>

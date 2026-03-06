@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digesto Normativo - PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Nav Bar */
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-container h2 {
+            color: #004d80;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .date-range-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .date-range-group .form-group {
+            flex: 1;
+        }
+
+        label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 13px;
+            width: 100%;
+            color: #333;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5.3-1.9-9.6-5.4-12.9z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #004d80;
+        }
+
+        /* Button */
+        .btn-search {
+            background-color: #0a1b38;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 200px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin: 0 auto;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .btn-search:hover {
+            background-color: #002b5e;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid #dcdcdc;
+            padding: 15px 25px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            background-color: white;
+        }
+
+        .disclaimer a {
+            color: #444;
+            text-decoration: none;
+            font-weight: normal;
+        }
+
+        /* Floating icons on right */
+        .floating-icons {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3b4252;
+            display: flex;
+            flex-direction: column;
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+            overflow: hidden;
+        }
+
+        .floating-icons button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #5a647a;
+            font-size: 16px;
+        }
+
+        .floating-icons button:last-child {
+            border-bottom: none;
+        }
+
+        .floating-icons button:hover {
+            background-color: #4c566a;
+        }
+
+        /* Loading Overlay */
+        #loader-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-weight: bold;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #004d80;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Custom Dropdown for Textarea */
+        .custom-dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid #ccc;
+            border-top: none;
+            z-index: 100;
+            max-height: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-option {
+            padding: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-option:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="search-container">
+            <h2>Consulta DIGESTO Inteligente </h2>
+
+            <div class="form-group" style="margin-bottom: 25px;">
+                <div class="custom-dropdown">
+                    <textarea id="busqueda_rapida" name="busqueda_rapida"
+                        style="width: 100%; padding: 10px; font-size: 14px; height: 100px; border: 1px solid #ccc; border-radius: 2px; resize: none; overflow-y: auto; display: block;"
+                        placeholder="Consultá lo que quieras sobre Nomativas de PAMI"></textarea>
+                    <div id="dropdown-options" class="dropdown-options">
+                        <div class="dropdown-option">¿Me podes indicar si está vigente la resolucion N°
+                            11/2023?</div>
+                        <div class="dropdown-option">¿Qué normas deroga o modifica la RESOL-2024-1392?</div>
+                        <div class="dropdown-option">¿Cual es la normativa vigente que trata el programa de atención de
+                            residencia para personas mayores?</div>
+                        <div class="dropdown-option">¿Que normas han modificado la norma 559/1/01 en el
+                            periodo 2023/2025 ?</div>
+
+                        <div class="dropdown-option">¿La prestación de traslado de pacientes, ¿que normativas trata?
+                        </div>
+                        <div class="dropdown-option">Necesito encontrar todas las normativas que se vinculen con
+                            convenios de industria farmacéutica y sus respectivas adendas de prórroga del 2025 a la
+                            fecha</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-search" onclick="realizarBusqueda()">Buscar</button>
+
+            <!-- Loading Overlay -->
+            <div id="loader-overlay">
+                <div class="spinner"></div>
+                <div>Consultando...</div>
+            </div>
+
+            <script>
+                // Reset content on page show
+                window.addEventListener('pageshow', function (event) {
+                    document.getElementById('busqueda_rapida').value = '';
+                });
+
+                const textarea = document.getElementById('busqueda_rapida');
+                const dropdown = document.getElementById('dropdown-options');
+
+                textarea.addEventListener('focus', () => {
+                    dropdown.style.display = 'block';
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!textarea.contains(e.target) && !dropdown.contains(e.target)) {
+                        dropdown.style.display = 'none';
+                    }
+                });
+
+                document.querySelectorAll('.dropdown-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        textarea.value = option.innerText.trim();
+                        dropdown.style.display = 'none';
+                    });
+                });
+
+                // Handle Enter key
+                textarea.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        realizarBusqueda();
+                    }
+                });
+
+                function realizarBusqueda() {
+                    var input_field = document.getElementById('busqueda_rapida');
+                    var busqueda = input_field.value.toLowerCase().trim();
+
+                    if (busqueda === "") {
+                        alert("Por favor, ingrese datos para realizar la búsqueda.");
+                        input_field.focus();
+                        return;
+                    }
+
+                    // Show loader
+                    document.getElementById('loader-overlay').style.display = 'flex';
+
+                    // Wait 1.5 seconds before redirecting
+                    setTimeout(function () {
+                        var url = "";
+                        if (busqueda.includes('559/1/01')) {
+                            url = 'resultado_salud_mental.html';
+                        } else if (busqueda.includes('1392')) {
+                            url = 'resultado_resol_1392.html';
+                        } else if (busqueda.includes('11/2023') || busqueda.includes('vigencia')) {
+                            url = 'resultado_vigencia_11_2023.html';
+                        } else if (busqueda.includes('cláusula derogatoria') || busqueda.includes('derogación genérica')) {
+                            url = 'resultado_clausulas_2024.html';
+                        } else if (busqueda.includes('residencia') || busqueda.includes('896/2023')) {
+                            url = 'resultado_residencias.html';
+                        } else if (busqueda.includes('traslado') || busqueda.includes('ambulancia')) {
+                            url = 'resultado_traslados.html';
+                        } else if (busqueda.includes('industria farmacéutica') || busqueda.includes('cilfa')) {
+                            url = 'resultado_industria_farma.html';
+                        } else {
+                            url = 'normativa.html';
+                        }
+
+                        // Append query as parameter
+                        window.location.href = url + '?q=' + encodeURIComponent(input_field.value);
+                    }, 1500);
+                }
+            </script>
+        </div>
+
+        <div class="disclaimer">
+            Agradecemos la colaboración prestada por las Gerencias y Unidades, al proporcionarnos la información que
+            integra la base Normativa.<br>
+            Comentarios/sugerencias: <a href="mailto:digestonormativo@pami.org.ar">digestonormativo@pami.org.ar</a>
+        </div>
+    </main>
+
+    <div class="floating-icons">
+        <button title="Historial">⏱</button>
+        <button title="Usuarios">👥</button>
+    </div>
+
+</body>
+
+</html>

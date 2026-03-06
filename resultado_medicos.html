@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médicos de Cabecera - Resultados PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Nav Bar */
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .results-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-container h2 {
+            color: #004d80;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .scrollable-content {
+            height: calc(1.5em * 20);
+            line-height: 1.5;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #fbfbfb;
+            color: #333;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .scrollable-content h3 {
+            color: #004d80;
+            font-size: 15px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .scrollable-content p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* Button */
+        .btn-back {
+            background-color: #0a1b38;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 200px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin: 0 auto;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .btn-back:hover {
+            background-color: #002b5e;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid #dcdcdc;
+            padding: 15px 25px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Contenido</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="results-container">
+            <h2>Médicos de Cabecera</h2>
+            <div class="scrollable-content">
+                <p>Dentro del régimen de Atención Primaria del INSSJP, el Programa de Médicos de Cabecera constituye el
+                    primer nivel de contacto del afiliado con el sistema de salud.</p>
+
+                <h3>1. Aranceles y Liquidación</h3>
+                <p><strong>RESOL-2024-302/DE/INSSJP:</strong> Determina la actualización de los valores por cápita y el
+                    valor de la Orden de Prestación Médico (OPM) para los médicos de cabecera que operan bajo el nuevo
+                    sistema prestacional.</p>
+                <p><strong>DISPO-2023-45/SGP/INSSJP:</strong> Aprueba el manual de procedimientos para la facturación y
+                    liquidación de las prestaciones complementarias (ECU - Estudios de Control de Usuario) realizadas
+                    por el médico de cabecera.</p>
+
+                <h3>2. Estándares de Atención</h3>
+                <p><strong>RESOL-2023-1120/DE/INSSJP:</strong> Establece el nuevo Reglamento de Médicos de Cabecera,
+                    definiendo los horarios mínimos de atención, la carga de la historia clínica electrónica (HCE) y los
+                    indicadores de calidad prestacional requeridos.</p>
+                <p><strong>CIRCULAR-2024-012/GNPYA:</strong> Instrucciones para el manejo de derivaciones electrónicas
+                    del médico de cabecera hacia el Segundo Nivel (Libertad de Elegir).</p>
+
+                <h3>3. Capacitación Obligatoria</h3>
+                <p><strong>DISPO-2024-88/GAC:</strong> Implementa el "Programa de Formación Continua en Geriatría y
+                    Gerontología" con carácter obligatorio para todos los prestadores del primer nivel.</p>
+            </div>
+        </div>
+
+        <button class="btn-back" onclick="window.history.back()">Volver al Buscador</button>
+
+        <div class="disclaimer">
+            Agradecemos la colaboración prestada por las Gerencias y Unidades, al proporcionarnos la información que
+            integra la base Normativa.<br>
+            Comentarios/sugerencias: <a href="mailto:digestonormativo@pami.org.ar">digestonormativo@pami.org.ar</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

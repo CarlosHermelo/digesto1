@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traslados de Pacientes - Resultados PAMI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        header h1 {
+            color: #002b5e;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: #002b5e;
+            padding: 12px 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .results-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border: 1px solid #dcdcdc;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-container h2 {
+            color: #004d80;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .scrollable-content {
+            height: auto;
+            max-height: 700px;
+            line-height: 1.6;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #fbfbfb;
+            color: #333;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .scrollable-content h3 {
+            color: #004d80;
+            font-size: 15px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .scrollable-content p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .section-box {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-left: 5px solid #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            background-color: #0a1b38;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 200px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin: 0 auto;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .btn-back:hover {
+            background-color: #002b5e;
+        }
+
+        .disclaimer {
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid #dcdcdc;
+            padding: 15px 25px;
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo_pami.png" alt="PAMI" class="logo-image">
+        </div>
+        <h1>DIGESTO NORMATIVO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Buscador</a></li>
+            <li><a href="#">Convenios</a></li>
+            <li><a href="#">Organigramas</a></li>
+            <li><a href="#">Definiciones</a></li>
+            <li><a href="#">Contenido</a></li>
+            <li><a href="#">Ayuda</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="results-container">
+            <h2> Prestación de Traslado de Pacientes (Ambulancias)</h2>
+            <div class="scrollable-content">
+                <p>La prestación de traslados de pacientes está regulada por un conjunto de normativas que definen desde
+                    la estructura del servicio hasta las actualizaciones de pago:</p>
+
+                <h3>1. Normas de Estructura y Funcionamiento Técnico</h3>
+                <p><strong>Resolución 1994/2023:</strong> Es la norma "madre" que establece las categorías de servicios:
+                    Traslados Programados, Urgencia, Emergencia, Visita Médica Domiciliaria y UTIM (Unidad de Terapia
+                    Intensiva Móvil).</p>
+                <p><strong>Resolución 628/2024:</strong> Es una rectificativa fundamental que corrigió errores en los
+                    porcentajes de los adicionales por servicios críticos (como el de UTIM) de la norma anterior.</p>
+
+                <h3>2. Normas de Actualización de Valores (Vigencia 2024-2025)</h3>
+                <p>Los aranceles que se pagan a los prestadores se actualizan constantemente. Las normas más relevantes
+                    son:</p>
+                <ul>
+                    <li><strong>Resolución 1392/2025:</strong> Es la normativa vigente que dispone los últimos aumentos
+                        escalonados para los meses de mayo, junio y julio de 2025.</li>
+                    <li><strong>Resolución 578/2025:</strong> Fijó los valores base para el inicio del año 2025.</li>
+                    <li><strong>Resolución 3185/2024:</strong> Regula específicamente los valores para la Dirección de
+                        Atención Médica No Programada y Programada (DAMNPyP).</li>
+                </ul>
+
+                <h3>3. Traslados Aéreos (Vuelos Sanitarios)</h3>
+                <p><strong>Circular 3/2024 (SE):</strong> Establece que todos los traslados aéreos deben ser coordinados
+                    obligatoriamente por el CODE (Centro de Orientación y Derivación).</p>
+                <p><strong>Disposición 67/2024 (SE):</strong> Define el circuito administrativo para solicitar,
+                    autorizar y gestionar los vuelos sanitarios, además de los requisitos para los proveedores.</p>
+
+                <h3>4. Gestión de Contratos</h3>
+                <p><strong>Resolución 2139/2024:</strong> Aprueba los modelos de adendas para los contratos de
+                    traslados. Sin la firma de estas adendas, los prestadores no pueden acceder a los nuevos valores
+                    actualizados.</p>
+                <p><strong>Circular 5/2024:</strong> Instruye a las Unidades de Gestión Local (UGL) sobre el
+                    procedimiento para tramitar estas adendas contractuales.</p>
+
+                <div class="section-box">
+                    <strong>En resumen:</strong> Mientras que la Resolución 1994/2023 (y su rectificativa) define cómo
+                    es el servicio, la Resolución 1392/2025 define cuánto se paga actualmente por él.
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-back" onclick="window.history.back()">Volver al Buscador</button>
+
+        <div class="disclaimer">
+            Agradecemos la colaboración prestada por las Gerencias y Unidades, al proporcionarnos la información que
+            integra la base Normativa.<br>
+            Comentarios/sugerencias: <a href="mailto:digestonormativo@pami.org.ar">digestonormativo@pami.org.ar</a>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('load', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            if (query) {
+                const titleElement = document.querySelector('.results-container h2, .search-container h2');
+                if (titleElement) {
+                    titleElement.textContent = query;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

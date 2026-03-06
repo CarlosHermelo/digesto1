@@ -1,0 +1,117 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" crossorigin="anonymous" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" crossorigin="anonymous"></script>
+        <style>
+            body { margin: 0; background: #0f0f1a; font-family: Arial, sans-serif; }
+            #mynetwork { width: 100%; height: 100vh; background-color: #0f0f1a; }
+            #legend {
+                position: fixed; top: 10px; right: 10px;
+                background: #1a1a2e; padding: 12px; border-radius: 8px;
+                border: 1px solid #333; color: white; font-size: 12px; z-index: 999;
+            }
+            #title {
+                position: fixed; top: 10px; left: 10px;
+                background: #1a1a2e; padding: 12px; border-radius: 8px;
+                border: 1px solid #444; color: white; font-size: 13px; z-index: 999;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="mynetwork"></div>
+
+        <div id="title">
+            <b style="color:#4A90D9">📄 DIGESTO PAMI</b><br>
+            <span style="color:#aaa;font-size:11px">RESOL-2025-1589 — Knowledge Graph</span><br>
+            <span style="color:#aaa;font-size:10px">19 nodos · 18 relaciones</span>
+        </div>
+
+        <div id="legend">
+            <b>🔷 Tipos de Nodo</b><br>
+            <span style='color:#4A90D9'>●</span> Resolución<br>
+            <span style='color:#E67E22'>●</span> Ley<br>
+            <span style='color:#2ECC71'>●</span> Módulo Prestacional<br>
+            <span style='color:#9B59B6'>●</span> Organismo<br>
+            <span style='color:#E74C3C'>●</span> Plazo<br>
+            <span style='color:#1ABC9C'>●</span> Disposición<br>
+            <br><b>→ Relaciones</b><br>
+            <span style='color:#E74C3C'>—</span> PRORROGA<br>
+            <span style='color:#2ECC71'>—</span> APLICA_A<br>
+            <span style='color:#3498DB'>—</span> APRUEBA<br>
+            <span style='color:#9B59B6'>—</span> DICTA<br>
+            <span style='color:#E67E22'>—</span> FACULTA<br>
+            <span style='color:#95A5A6'>—</span> REFERENCIA<br>
+        </div>
+
+        <script>
+            var nodes = new vis.DataSet([
+                {id:"RESOL_2025_1589", label:"RESOL-2025-1589", color:"#4A90D9", size:38, title:"<b>RESOL-2025-1589</b><br><i>Resolución</i><br>📅 15/07/2025<br>Prórroga improrrogable 45 días hábiles<br>Acreditación provisoria prestadores Salud Mental"},
+                {id:"RESOL_2025_910",  label:"RESOL-2025-910",  color:"#4A90D9", size:32, title:"<b>RESOL-2025-910</b><br><i>Resolución</i><br>📅 2025<br>Estableció plazo firma carta de intención hasta 14/07/2025"},
+                {id:"RESOL_2024_3352", label:"RESOL-2024-3352", color:"#4A90D9", size:30, title:"<b>RESOL-2024-3352</b><br><i>Resolución</i><br>📅 2024<br>3ra prórroga — 180 días hábiles adicionales"},
+                {id:"RESOL_2024_686",  label:"RESOL-2024-686",  color:"#4A90D9", size:30, title:"<b>RESOL-2024-686</b><br><i>Resolución</i><br>📅 2024<br>2da prórroga — 180 días hábiles adicionales"},
+                {id:"RESOL_2023_562",  label:"RESOL-2023-562",  color:"#4A90D9", size:35, title:"<b>RESOL-2023-562</b><br><i>Resolución (NORMA MADRE)</i><br>📅 2023<br>Aprobó nuevo modelo prestacional Salud Mental<br>Art.13: acreditación provisoria 180 días"},
+                {id:"RESOL_2018_1120", label:"RESOL-2018-1120", color:"#4A90D9", size:25, title:"<b>RESOL-2018-1120</b><br><i>Resolución</i><br>📅 2018<br>Requisitos documentación acreditación prestadores"},
+                {id:"DI_2023_1049",    label:"DI-2023-1049",    color:"#1ABC9C", size:18, title:"<b>DI-2023-1049</b><br><i>Disposición</i><br>📅 01/07/2023<br>Vigencia Nuevo Modelo Prestacional Salud Mental"},
+                {id:"LEY_19032",       label:"Ley 19.032",      color:"#E67E22", size:22, title:"<b>Ley 19.032</b><br><i>Ley</i><br>📅 1971<br>Ley de creación del INSSJP (PAMI)"},
+                {id:"LEY_26657",       label:"Ley 26.657",      color:"#E67E22", size:22, title:"<b>Ley 26.657</b><br><i>Ley</i><br>📅 2010<br>Ley Nacional de Salud Mental"},
+                {id:"INSSJP",          label:"INSSJP (PAMI)",   color:"#9B59B6", size:25, title:"<b>INSSJP (PAMI)</b><br><i>Organismo</i><br>Instituto Nacional de Servicios Sociales<br>para Jubilados y Pensionados"},
+                {id:"MOD_500", label:"MÓD. 500", color:"#2ECC71", size:16, title:"<b>MÓDULO 500</b><br>Hospital de Día"},
+                {id:"MOD_503", label:"MÓD. 503", color:"#2ECC71", size:16, title:"<b>MÓDULO 503</b><br>Viviendas Asistidas"},
+                {id:"MOD_506", label:"MÓD. 506", color:"#2ECC71", size:16, title:"<b>MÓDULO 506</b><br>Internación Aguda / Emergencias"},
+                {id:"MOD_508", label:"MÓD. 508", color:"#2ECC71", size:16, title:"<b>MÓDULO 508</b><br>Asistencia médica domiciliaria especializada en Salud Mental"},
+                {id:"MOD_509", label:"MÓD. 509", color:"#2ECC71", size:16, title:"<b>MÓDULO 509</b><br>Internación prolongada más Adecuación"},
+                {id:"MOD_520", label:"MÓD. 520", color:"#2ECC71", size:16, title:"<b>MÓDULO 520</b><br>Consulta Especialista Psicología"},
+                {id:"MOD_521", label:"MÓD. 521", color:"#2ECC71", size:16, title:"<b>MÓDULO 521</b><br>Consulta Especialista Psiquiatría"},
+                {id:"MOD_522", label:"MÓD. 522", color:"#2ECC71", size:16, title:"<b>MÓDULO 522</b><br>Centro Comunitario de Salud Integral"},
+                {id:"PLAZO_45",label:"45 días hábiles", color:"#E74C3C", size:16, title:"<b>45 días hábiles IMPRORROGABLES</b><br>Plazo otorgado por RESOL-2025-1589"}
+            ]);
+
+            var edges = new vis.DataSet([
+                {from:"RESOL_2025_1589", to:"RESOL_2025_910",  label:"PRORROGA",   color:"#E74C3C", title:"45 días hábiles improrrogables", arrows:"to", width:3},
+                {from:"RESOL_2025_910",  to:"RESOL_2024_3352", label:"PRORROGA",   color:"#E74C3C", title:"continuidad", arrows:"to", width:2},
+                {from:"RESOL_2024_3352", to:"RESOL_2024_686",  label:"PRORROGA",   color:"#E74C3C", title:"180 días adicionales", arrows:"to", width:2},
+                {from:"RESOL_2024_686",  to:"RESOL_2023_562",  label:"PRORROGA",   color:"#E74C3C", title:"180 días adicionales", arrows:"to", width:2},
+                {from:"RESOL_2023_562",  to:"DI_2023_1049",    label:"APRUEBA",    color:"#3498DB", title:"Nuevo Modelo Prestacional", arrows:"to", width:2},
+                {from:"RESOL_2025_1589", to:"RESOL_2018_1120", label:"REFERENCIA", color:"#95A5A6", title:"documentación exigida", arrows:"to", width:1, dashes:true},
+                {from:"RESOL_2023_562",  to:"RESOL_2018_1120", label:"REFERENCIA", color:"#95A5A6", title:"circuito acreditación", arrows:"to", width:1, dashes:true},
+                {from:"LEY_19032",       to:"INSSJP",          label:"FACULTA",    color:"#E67E22", title:"Art. 6° competencia normativa", arrows:"to", width:2},
+                {from:"INSSJP",          to:"RESOL_2025_1589", label:"DICTA",      color:"#9B59B6", title:"Subdirector Ejecutivo", arrows:"to", width:2},
+                {from:"RESOL_2025_1589", to:"MOD_500",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_503",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_506",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_508",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_509",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_520",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_521",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"MOD_522",  label:"APLICA_A", color:"#2ECC71", title:"prórroga acreditación", arrows:"to", width:1},
+                {from:"RESOL_2025_1589", to:"PLAZO_45", label:"OTORGA",   color:"#F39C12", title:"improrrogable", arrows:"to", width:2}
+            ]);
+
+            var options = {
+                physics: {
+                    barnesHut: {
+                        gravitationalConstant: -8000,
+                        centralGravity: 0.15,
+                        springLength: 180,
+                        springConstant: 0.04,
+                        damping: 0.09
+                    },
+                    stabilization: { iterations: 1000 }
+                },
+                edges: {
+                    font: { color: "#cccccc", size: 10, strokeWidth: 0 },
+                    smooth: { type: "dynamic" }
+                },
+                nodes: {
+                    font: { color: "white", size: 12 },
+                    shape: "dot"
+                },
+                interaction: { hover: true, tooltipDelay: 100 }
+            };
+
+            var container = document.getElementById("mynetwork");
+            var network = new vis.Network(container, {nodes, edges}, options);
+        </script>
+    </body>
+</html>
